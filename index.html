@@ -133,21 +133,31 @@
             line-height: 1.5;
         }
 
-        textarea, input[type="text"] {
-            width: 100%;
+        .options label {
+            display: block;
             background: #001100;
             border: 1px solid #0a0;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
             color: #0f0;
-            font-family: 'Courier New', monospace;
-            font-size: 1rem;
-            padding: 12px;
-            resize: vertical;
-            outline: none;
         }
 
-        textarea:focus, input:focus {
+        .options label:hover {
             border-color: #0f0;
-            box-shadow: 0 0 10px #0f0;
+            background: #002200;
+        }
+
+        .options input {
+            display: none;
+        }
+
+        .options input:checked + label {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 12px #0f0;
         }
 
         .scale {
@@ -274,22 +284,43 @@
     <canvas id="matrix"></canvas>
 
     <div class="container">
-        <h1 class="glitch" data-text="SUBJECT ANALYSIS">SUBJECT ANALYSIS</h1>
-        <p class="subtitle">⚠ CLASSIFIED PERSONALITY SCAN ⚠<br>Answer truthfully. The system judges everything.</p>
+        <h1 class="glitch" data-text="SUBJECT ANALYSIS">RUX GOKGOK</h1>
+        <p class="subtitle">⚠ CLASSIFIED PERSONALITY SCAN ⚠<br>Answer truthfully, the system judges everything, okay sweetheart?</p>
 
+        <!-- Q1 -->
         <div class="question-box" data-num="01">
             <div class="question">What is the most dangerous thing about me?</div>
-            <textarea rows="3" placeholder="Type your answer..."></textarea>
+            <div class="options">
+                <input type="radio" name="q1" id="q1a" value="1">
+                <label for="q1a">Nothing, you're harmless</label>
+                <input type="radio" name="q1" id="q1b" value="2">
+                <label for="q1b">Your silence</label>
+                <input type="radio" name="q1" id="q1c" value="3">
+                <label for="q1c">Your mind</label>
+                <input type="radio" name="q1" id="q1d" value="4">
+                <label for="q1d">Everything</label>
+            </div>
         </div>
 
+        <!-- Q2 -->
         <div class="question-box" data-num="02">
             <div class="question">If I suddenly disappeared for 48 hours with no explanation, what would be your first assumption?</div>
-            <textarea rows="3" placeholder="Type your answer..."></textarea>
+            <div class="options">
+                <input type="radio" name="q2" id="q2a" value="1">
+                <label for="q2a">Just busy</label>
+                <input type="radio" name="q2" id="q2b" value="2">
+                <label for="q2b">Mad at someone</label>
+                <input type="radio" name="q2" id="q2c" value="3">
+                <label for="q2c">Plotting something</label>
+                <input type="radio" name="q2" id="q2d" value="4">
+                <label for="q2d">Something bad is about to happen</label>
+            </div>
         </div>
 
+        <!-- Q3 -->
         <div class="question-box" data-num="03">
             <div class="question">Rate how unpredictable I am (1 = completely predictable, 10 = pure chaos)</div>
-            <div class="scale" id="chaos-scale">
+            <div class="scale">
                 <input type="radio" name="q3" id="q3-1" value="1"><label for="q3-1">1</label>
                 <input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2</label>
                 <input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3</label>
@@ -303,45 +334,97 @@
             </div>
         </div>
 
+        <!-- Q4 -->
         <div class="question-box" data-num="04">
             <div class="question">What secret do you think I’m hiding from almost everyone?</div>
-            <textarea rows="3" placeholder="Type your answer..."></textarea>
-        </div>
-
-        <div class="question-box" data-num="05">
-            <div class="question">In a survival situation, would you trust me with your life?</div>
-            <div class="scale">
-                <input type="radio" name="q5" id="q5-1"><label for="q5-1">Never</label>
-                <input type="radio" name="q5" id="q5-2"><label for="q5-2">Probably not</label>
-                <input type="radio" name="q5" id="q5-3"><label for="q5-3">Maybe</label>
-                <input type="radio" name="q5" id="q5-4"><label for="q5-4">Yes</label>
-                <input type="radio" name="q5" id="q5-5"><label for="q5-5">Without question</label>
+            <div class="options">
+                <input type="radio" name="q4" id="q4a" value="1">
+                <label for="q4a">Nothing serious</label>
+                <input type="radio" name="q4" id="q4b" value="2">
+                <label for="q4b">Personal struggles</label>
+                <input type="radio" name="q4" id="q4c" value="3">
+                <label for="q4c">Darker thoughts</label>
+                <input type="radio" name="q4" id="q4d" value="4">
+                <label for="q4d">Something I shouldn’t know about</label>
             </div>
         </div>
 
+        <!-- Q5 -->
+        <div class="question-box" data-num="05">
+            <div class="question">In a survival situation, would you trust me with your life?</div>
+            <div class="scale">
+                <input type="radio" name="q5" id="q5-1" value="1"><label for="q5-1">Never</label>
+                <input type="radio" name="q5" id="q5-2" value="2"><label for="q5-2">Probably not</label>
+                <input type="radio" name="q5" id="q5-3" value="3"><label for="q5-3">Maybe</label>
+                <input type="radio" name="q5" id="q5-4" value="4"><label for="q5-4">Yes</label>
+                <input type="radio" name="q5" id="q5-5" value="5"><label for="q5-5">Without question</label>
+            </div>
+        </div>
+
+        <!-- Q6 -->
         <div class="question-box" data-num="06">
             <div class="question">What is the most “unhinged” thing you’ve seen me do or say?</div>
-            <textarea rows="3" placeholder="Type your answer..."></textarea>
+            <div class="options">
+                <input type="radio" name="q6" id="q6a" value="1">
+                <label for="q6a">Nothing really</label>
+                <input type="radio" name="q6" id="q6b" value="2">
+                <label for="q6b">Something weird but funny</label>
+                <input type="radio" name="q6" id="q6c" value="3">
+                <label for="q6c">Something that made me pause</label>
+                <input type="radio" name="q6" id="q6d" value="4">
+                <label for="q6d">Something I still think about</label>
+            </div>
         </div>
 
+        <!-- Q7 -->
         <div class="question-box" data-num="07">
             <div class="question">If I asked you to help me bury something at 3 AM, how long would you hesitate?</div>
-            <textarea rows="2" placeholder="Type your answer..."></textarea>
+            <div class="options">
+                <input type="radio" name="q7" id="q7a" value="1">
+                <label for="q7a">I would say no immediately</label>
+                <input type="radio" name="q7" id="q7b" value="2">
+                <label for="q7b">A few seconds</label>
+                <input type="radio" name="q7" id="q7c" value="3">
+                <label for="q7c">I’d ask what it is first</label>
+                <input type="radio" name="q7" id="q7d" value="4">
+                <label for="q7d">I wouldn’t hesitate</label>
+            </div>
         </div>
 
+        <!-- Q8 -->
         <div class="question-box" data-num="08">
-            <div class="question">Describe me in three words. Be honest. No mercy.</div>
-            <input type="text" placeholder="Word 1, Word 2, Word 3">
+            <div class="question">Describe me in three words. Which fits best?</div>
+            <div class="options">
+                <input type="radio" name="q8" id="q8a" value="1">
+                <label for="q8a">Kind, Normal, Safe</label>
+                <input type="radio" name="q8" id="q8b" value="2">
+                <label for="q8b">Quiet, Strange, Unpredictable</label>
+                <input type="radio" name="q8" id="q8c" value="3">
+                <label for="q8c">Intense, Calculating, Dangerous</label>
+                <input type="radio" name="q8" id="q8d" value="4">
+                <label for="q8d">Chaotic, Unhinged, Threatening</label>
+            </div>
         </div>
 
+        <!-- Q9 -->
         <div class="question-box" data-num="09">
             <div class="question">What do you think I’m actually capable of that most people underestimate?</div>
-            <textarea rows="3" placeholder="Type your answer..."></textarea>
+            <div class="options">
+                <input type="radio" name="q9" id="q9a" value="1">
+                <label for="q9a">Nothing special</label>
+                <input type="radio" name="q9" id="q9b" value="2">
+                <label for="q9b">Getting my way</label>
+                <input type="radio" name="q9" id="q9c" value="3">
+                <label for="q9c">Hurting someone if needed</label>
+                <input type="radio" name="q9" id="q9d" value="4">
+                <label for="q9d">Things I shouldn’t say out loud</label>
+            </div>
         </div>
 
+        <!-- Q10 -->
         <div class="question-box" data-num="10">
             <div class="question">Final question: On a scale of 1–10, how intimidated are you by me right now?</div>
-            <div class="scale" id="intimidate-scale">
+            <div class="scale">
                 <input type="radio" name="q10" id="q10-1" value="1"><label for="q10-1">1</label>
                 <input type="radio" name="q10" id="q10-2" value="2"><label for="q10-2">2</label>
                 <input type="radio" name="q10" id="q10-3" value="3"><label for="q10-3">3</label>
@@ -363,7 +446,7 @@
         <div class="skull">💀</div>
         <div class="skull-text">INCORRECT</div>
         <div class="skull-sub" id="skullMessage">
-            Your assessment has been rejected.<br>
+            Your answer has been rejected.<br>
             Fear levels insufficient.
         </div>
         <button class="close-skull" onclick="closeSkull()">ACKNOWLEDGE</button>
@@ -424,9 +507,11 @@
 
             if (wrong) {
                 document.getElementById('skullMessage').innerHTML = message;
+                document.querySelector('.skull').textContent = "💀";
+                document.querySelector('.skull-text').textContent = "INCORRECT";
+                document.querySelector('.skull-text').style.color = "#ff003c";
                 document.getElementById('skullOverlay').classList.add('active');
             } else {
-                // Correct answers
                 document.getElementById('skullMessage').innerHTML = "Scan accepted.<br>Your fear levels are satisfactory...<br>for now.";
                 document.querySelector('.skull').textContent = "👁️";
                 document.querySelector('.skull-text').textContent = "ACKNOWLEDGED";
@@ -437,10 +522,6 @@
 
         function closeSkull() {
             document.getElementById('skullOverlay').classList.remove('active');
-            // Reset skull look
-            document.querySelector('.skull').textContent = "💀";
-            document.querySelector('.skull-text').textContent = "INCORRECT";
-            document.querySelector('.skull-text').style.color = "#ff003c";
         }
     </script>
 </body>
