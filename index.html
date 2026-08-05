@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUBJECT EVALUATION</title>
+    <title>SUBJECT ANALYSIS</title>
     <style>
         * {
             margin: 0;
@@ -12,332 +12,435 @@
         }
 
         body {
-            background: #0a0a0a;
-            color: #e0e0e0;
+            background: #000;
+            color: #0f0;
             font-family: 'Courier New', monospace;
+            overflow-x: hidden;
             min-height: 100vh;
-            line-height: 1.5;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
         }
 
         .container {
-            max-width: 640px;
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
             margin: 0 auto;
-            padding: 40px 20px 60px;
+            padding: 40px 20px 80px;
+            background: rgba(0, 0, 0, 0.78);
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            color: #ff2a2a;
-            letter-spacing: 4px;
+        .glitch {
+            font-size: 2.8rem;
+            font-weight: bold;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            text-align: center;
+            color: #fff;
+            letter-spacing: 6px;
+            position: relative;
+            margin-bottom: 10px;
+            animation: glitch 2.5s infinite;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 3px;
+            text-shadow: -3px 0 #ff00c1;
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -3px;
+            text-shadow: -3px 0 #00fff9;
+            animation: glitch-anim2 2.2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(30px, 9999px, 90px, 0); }
+            25% { clip: rect(70px, 9999px, 20px, 0); }
+            50% { clip: rect(15px, 9999px, 80px, 0); }
+            75% { clip: rect(55px, 9999px, 40px, 0); }
+            100% { clip: rect(10px, 9999px, 65px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(60px, 9999px, 15px, 0); }
+            25% { clip: rect(25px, 9999px, 85px, 0); }
+            50% { clip: rect(75px, 9999px, 10px, 0); }
+            75% { clip: rect(20px, 9999px, 55px, 0); }
+            100% { clip: rect(50px, 9999px, 35px, 0); }
         }
 
         .subtitle {
-            font-size: 0.95rem;
-            color: #888;
+            text-align: center;
+            color: #ff003c;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #ff003c;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .question-box {
+            background: rgba(0, 25, 0, 0.9);
+            border: 1px solid #0f0;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            padding: 22px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .question-box::before {
+            content: "Q" attr(data-num);
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: #000;
+            color: #0f0;
+            padding: 0 8px;
+            font-size: 0.85rem;
+            border: 1px solid #0f0;
         }
 
         .question {
-            background: #111;
-            border: 1px solid #222;
-            margin-bottom: 28px;
-            padding: 22px;
-        }
-
-        .question-number {
-            color: #ff2a2a;
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .question-text {
             font-size: 1.15rem;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             color: #fff;
+            line-height: 1.5;
         }
 
-        .options label {
-            display: block;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            padding: 12px 16px;
-            margin-bottom: 8px;
+        textarea, input[type="text"] {
+            width: 100%;
+            background: #001100;
+            border: 1px solid #0a0;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            padding: 12px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #0f0;
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .scale label {
+            flex: 1;
+            min-width: 40px;
+            text-align: center;
+            background: #001100;
+            border: 1px solid #0a0;
+            padding: 10px 4px;
             cursor: pointer;
             transition: 0.2s;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
-        .options label:hover {
-            border-color: #ff2a2a;
-            background: #220000;
-        }
-
-        .options input {
+        .scale input {
             display: none;
         }
 
-        .options input:checked + label {
-            border-color: #ff2a2a;
-            background: #330000;
-            color: #ff6b6b;
-            box-shadow: 0 0 10px rgba(255, 42, 42, 0.3);
+        .scale input:checked + label {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 12px #0f0;
         }
 
         .submit-btn {
             display: block;
             width: 100%;
+            max-width: 320px;
+            margin: 40px auto 0;
             padding: 16px;
-            background: #111;
-            color: #ff2a2a;
-            border: 1px solid #ff2a2a;
+            background: #000;
+            color: #ff003c;
+            border: 2px solid #ff003c;
             font-family: 'Courier New', monospace;
-            font-size: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
             letter-spacing: 3px;
-            text-transform: uppercase;
             cursor: pointer;
-            margin-top: 10px;
-            transition: 0.25s;
+            text-transform: uppercase;
+            transition: 0.3s;
+            box-shadow: 0 0 15px #ff003c;
         }
 
         .submit-btn:hover {
-            background: #ff2a2a;
+            background: #ff003c;
             color: #000;
+            box-shadow: 0 0 30px #ff003c;
         }
 
-        /* Result Overlay */
-        .result {
+        /* SKULL OVERLAY */
+        .skull-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.94);
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
             display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            z-index: 100;
-            padding: 20px;
+            animation: skullShake 0.4s infinite;
         }
 
-        .result.active {
+        .skull-overlay.active {
             display: flex;
         }
 
-        .result-skull {
-            font-size: 7rem;
-            margin-bottom: 20px;
+        .skull {
+            font-size: 12rem;
+            line-height: 1;
+            animation: skullPulse 1s infinite;
+            filter: drop-shadow(0 0 20px #ff003c);
         }
 
-        .result-title {
-            font-size: 1.8rem;
-            color: #ff2a2a;
-            letter-spacing: 3px;
-            margin-bottom: 12px;
+        .skull-text {
+            color: #ff003c;
+            font-size: 2rem;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px #ff003c;
         }
 
-        .result-text {
-            color: #ccc;
-            max-width: 400px;
-            margin-bottom: 30px;
+        .skull-sub {
+            color: #fff;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            max-width: 500px;
+            line-height: 1.5;
         }
 
-        .result button {
-            padding: 12px 28px;
+        .close-skull {
+            margin-top: 40px;
+            padding: 12px 30px;
             background: transparent;
-            border: 1px solid #ff2a2a;
-            color: #ff2a2a;
+            border: 1px solid #ff003c;
+            color: #ff003c;
             font-family: 'Courier New', monospace;
+            font-size: 1rem;
             cursor: pointer;
+        }
+
+        @keyframes skullPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes skullShake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-4px, 2px); }
+            75% { transform: translate(4px, -2px); }
         }
     </style>
 </head>
 <body>
+    <canvas id="matrix"></canvas>
+
     <div class="container">
-        <header>
-            <h1>Subject Evaluation</h1>
-            <p class="subtitle">Answer carefully. Your responses are being recorded.</p>
-        </header>
+        <h1 class="glitch" data-text="SUBJECT ANALYSIS">SUBJECT ANALYSIS</h1>
+        <p class="subtitle">⚠ CLASSIFIED PERSONALITY SCAN ⚠<br>Answer truthfully. The system judges everything.</p>
 
-        <!-- Q1 -->
-        <div class="question">
-            <div class="question-number">QUESTION 01</div>
-            <div class="question-text">How dangerous do you actually think I am?</div>
-            <div class="options">
-                <input type="radio" name="q1" id="q1a" value="low">
-                <label for="q1a">Not dangerous at all</label>
+        <div class="question-box" data-num="01">
+            <div class="question">What is the most dangerous thing about me?</div>
+            <textarea rows="3" placeholder="Type your answer..."></textarea>
+        </div>
 
-                <input type="radio" name="q1" id="q1b" value="mid">
-                <label for="q1b">Somewhat unpredictable</label>
+        <div class="question-box" data-num="02">
+            <div class="question">If I suddenly disappeared for 48 hours with no explanation, what would be your first assumption?</div>
+            <textarea rows="3" placeholder="Type your answer..."></textarea>
+        </div>
 
-                <input type="radio" name="q1" id="q1c" value="high">
-                <label for="q1c">Genuinely concerning</label>
-
-                <input type="radio" name="q1" id="q1d" value="extreme">
-                <label for="q1d">I wouldn’t want to be on your bad side</label>
+        <div class="question-box" data-num="03">
+            <div class="question">Rate how unpredictable I am (1 = completely predictable, 10 = pure chaos)</div>
+            <div class="scale" id="chaos-scale">
+                <input type="radio" name="q3" id="q3-1" value="1"><label for="q3-1">1</label>
+                <input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2</label>
+                <input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3</label>
+                <input type="radio" name="q3" id="q3-4" value="4"><label for="q3-4">4</label>
+                <input type="radio" name="q3" id="q3-5" value="5"><label for="q3-5">5</label>
+                <input type="radio" name="q3" id="q3-6" value="6"><label for="q3-6">6</label>
+                <input type="radio" name="q3" id="q3-7" value="7"><label for="q3-7">7</label>
+                <input type="radio" name="q3" id="q3-8" value="8"><label for="q3-8">8</label>
+                <input type="radio" name="q3" id="q3-9" value="9"><label for="q3-9">9</label>
+                <input type="radio" name="q3" id="q3-10" value="10"><label for="q3-10">10</label>
             </div>
         </div>
 
-        <!-- Q2 -->
-        <div class="question">
-            <div class="question-number">QUESTION 02</div>
-            <div class="question-text">If I asked you to help me hide a body, you would:</div>
-            <div class="options">
-                <input type="radio" name="q2" id="q2a" value="no">
-                <label for="q2a">Immediately say no</label>
+        <div class="question-box" data-num="04">
+            <div class="question">What secret do you think I’m hiding from almost everyone?</div>
+            <textarea rows="3" placeholder="Type your answer..."></textarea>
+        </div>
 
-                <input type="radio" name="q2" id="q2b" value="hesitate">
-                <label for="q2b">Hesitate… then ask questions</label>
-
-                <input type="radio" name="q2" id="q2c" value="help">
-                <label for="q2c">Help, but be very stressed</label>
-
-                <input type="radio" name="q2" id="q2d" value="ready">
-                <label for="q2d">Already grabbing the shovel</label>
+        <div class="question-box" data-num="05">
+            <div class="question">In a survival situation, would you trust me with your life?</div>
+            <div class="scale">
+                <input type="radio" name="q5" id="q5-1"><label for="q5-1">Never</label>
+                <input type="radio" name="q5" id="q5-2"><label for="q5-2">Probably not</label>
+                <input type="radio" name="q5" id="q5-3"><label for="q5-3">Maybe</label>
+                <input type="radio" name="q5" id="q5-4"><label for="q5-4">Yes</label>
+                <input type="radio" name="q5" id="q5-5"><label for="q5-5">Without question</label>
             </div>
         </div>
 
-        <!-- Q3 -->
-        <div class="question">
-            <div class="question-number">QUESTION 03</div>
-            <div class="question-text">How often do I unsettle you?</div>
-            <div class="options">
-                <input type="radio" name="q3" id="q3a" value="never">
-                <label for="q3a">Never</label>
+        <div class="question-box" data-num="06">
+            <div class="question">What is the most “unhinged” thing you’ve seen me do or say?</div>
+            <textarea rows="3" placeholder="Type your answer..."></textarea>
+        </div>
 
-                <input type="radio" name="q3" id="q3b" value="rarely">
-                <label for="q3b">Rarely</label>
+        <div class="question-box" data-num="07">
+            <div class="question">If I asked you to help me bury something at 3 AM, how long would you hesitate?</div>
+            <textarea rows="2" placeholder="Type your answer..."></textarea>
+        </div>
 
-                <input type="radio" name="q3" id="q3c" value="sometimes">
-                <label for="q3c">More often than I’d like to admit</label>
+        <div class="question-box" data-num="08">
+            <div class="question">Describe me in three words. Be honest. No mercy.</div>
+            <input type="text" placeholder="Word 1, Word 2, Word 3">
+        </div>
 
-                <input type="radio" name="q3" id="q3d" value="frequently">
-                <label for="q3d">Frequently</label>
+        <div class="question-box" data-num="09">
+            <div class="question">What do you think I’m actually capable of that most people underestimate?</div>
+            <textarea rows="3" placeholder="Type your answer..."></textarea>
+        </div>
+
+        <div class="question-box" data-num="10">
+            <div class="question">Final question: On a scale of 1–10, how intimidated are you by me right now?</div>
+            <div class="scale" id="intimidate-scale">
+                <input type="radio" name="q10" id="q10-1" value="1"><label for="q10-1">1</label>
+                <input type="radio" name="q10" id="q10-2" value="2"><label for="q10-2">2</label>
+                <input type="radio" name="q10" id="q10-3" value="3"><label for="q10-3">3</label>
+                <input type="radio" name="q10" id="q10-4" value="4"><label for="q10-4">4</label>
+                <input type="radio" name="q10" id="q10-5" value="5"><label for="q10-5">5</label>
+                <input type="radio" name="q10" id="q10-6" value="6"><label for="q10-6">6</label>
+                <input type="radio" name="q10" id="q10-7" value="7"><label for="q10-7">7</label>
+                <input type="radio" name="q10" id="q10-8" value="8"><label for="q10-8">8</label>
+                <input type="radio" name="q10" id="q10-9" value="9"><label for="q10-9">9</label>
+                <input type="radio" name="q10" id="q10-10" value="10"><label for="q10-10">10</label>
             </div>
         </div>
 
-        <!-- Q4 -->
-        <div class="question">
-            <div class="question-number">QUESTION 04</div>
-            <div class="question-text">What do you think I’m most capable of?</div>
-            <div class="options">
-                <input type="radio" name="q4" id="q4a" value="normal">
-                <label for="q4a">Normal human things</label>
-
-                <input type="radio" name="q4" id="q4b" value="chaos">
-                <label for="q4b">Creating chaos</label>
-
-                <input type="radio" name="q4" id="q4c" value="manipulation">
-                <label for="q4c">Getting people to do what I want</label>
-
-                <input type="radio" name="q4" id="q4d" value="worse">
-                <label for="q4d">Things I shouldn’t say out loud</label>
-            </div>
-        </div>
-
-        <!-- Q5 -->
-        <div class="question">
-            <div class="question-number">QUESTION 05</div>
-            <div class="question-text">Be honest. Are you a little afraid of me?</div>
-            <div class="options">
-                <input type="radio" name="q5" id="q5a" value="no">
-                <label for="q5a">No</label>
-
-                <input type="radio" name="q5" id="q5b" value="tiny">
-                <label for="q5b">A tiny bit</label>
-
-                <input type="radio" name="q5" id="q5c" value="yes">
-                <label for="q5c">Yes</label>
-
-                <input type="radio" name="q5" id="q5d" value="very">
-                <label for="q5d">More than I pretend to be</label>
-            </div>
-        </div>
-
-        <!-- Q6 -->
-        <div class="question">
-            <div class="question-number">QUESTION 06</div>
-            <div class="question-text">If I went silent for a week with no explanation, your first thought would be:</div>
-            <div class="options">
-                <input type="radio" name="q6" id="q6a" value="busy">
-                <label for="q6a">They’re just busy</label>
-
-                <input type="radio" name="q6" id="q6b" value="mad">
-                <label for="q6b">I did something wrong</label>
-
-                <input type="radio" name="q6" id="q6c" value="plotting">
-                <label for="q6c">They’re plotting something</label>
-
-                <input type="radio" name="q6" id="q6d" value="worried">
-                <label for="q6d">Something bad happened… or is about to</label>
-            </div>
-        </div>
-
-        <button class="submit-btn" onclick="evaluate()">Submit Evaluation</button>
+        <button class="submit-btn" onclick="judgeAnswers()">SUBMIT SCAN</button>
     </div>
 
-    <!-- Result Screen -->
-    <div class="result" id="result">
-        <div class="result-skull" id="resultSkull">💀</div>
-        <div class="result-title" id="resultTitle">EVALUATION COMPLETE</div>
-        <div class="result-text" id="resultText"></div>
-        <button onclick="closeResult()">Acknowledge</button>
+    <!-- SKULL OVERLAY -->
+    <div class="skull-overlay" id="skullOverlay">
+        <div class="skull">💀</div>
+        <div class="skull-text">INCORRECT</div>
+        <div class="skull-sub" id="skullMessage">
+            Your assessment has been rejected.<br>
+            Fear levels insufficient.
+        </div>
+        <button class="close-skull" onclick="closeSkull()">ACKNOWLEDGE</button>
     </div>
 
     <script>
-        function evaluate() {
-            const answers = {
-                q1: document.querySelector('input[name="q1"]:checked'),
-                q2: document.querySelector('input[name="q2"]:checked'),
-                q3: document.querySelector('input[name="q3"]:checked'),
-                q4: document.querySelector('input[name="q4"]:checked'),
-                q5: document.querySelector('input[name="q5"]:checked'),
-                q6: document.querySelector('input[name="q6"]:checked')
-            };
+        // Matrix Rain
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
 
-            // Check if all answered
-            for (let key in answers) {
-                if (!answers[key]) {
-                    showResult("💀", "INCOMPLETE", "You failed to answer all questions. That itself is suspicious.");
-                    return;
+        const letters = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0f0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 45);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Judgment System
+        function judgeAnswers() {
+            const chaos = document.querySelector('input[name="q3"]:checked');
+            const intimidate = document.querySelector('input[name="q10"]:checked');
+
+            let wrong = false;
+            let message = "";
+
+            if (!chaos || !intimidate) {
+                wrong = true;
+                message = "Incomplete data detected.<br>All critical fields must be answered.";
+            } else {
+                const chaosVal = parseInt(chaos.value);
+                const intimVal = parseInt(intimidate.value);
+
+                if (chaosVal < 7 || intimVal < 7) {
+                    wrong = true;
+                    message = `Chaos rating: ${chaosVal}/10<br>Intimidation rating: ${intimVal}/10<br><br>Values too low. Recalibrate your fear.`;
                 }
             }
 
-            // Count "dark" answers
-            let darkness = 0;
-
-            if (answers.q1.value === "high" || answers.q1.value === "extreme") darkness++;
-            if (answers.q2.value === "help" || answers.q2.value === "ready") darkness++;
-            if (answers.q3.value === "sometimes" || answers.q3.value === "frequently") darkness++;
-            if (answers.q4.value === "manipulation" || answers.q4.value === "worse") darkness++;
-            if (answers.q5.value === "yes" || answers.q5.value === "very") darkness++;
-            if (answers.q6.value === "plotting" || answers.q6.value === "worried") darkness++;
-
-            if (darkness >= 4) {
-                showResult("👁️", "ACCEPTABLE", "Your fear and awareness levels are sufficient. You may live… for now.");
-            } else if (darkness >= 2) {
-                showResult("💀", "BORDERLINE", "You underestimate the subject. This has been noted.");
+            if (wrong) {
+                document.getElementById('skullMessage').innerHTML = message;
+                document.getElementById('skullOverlay').classList.add('active');
             } else {
-                showResult("💀", "REJECTED", "Your answers are far too soft. Recalibrate your survival instincts.");
+                // Correct answers
+                document.getElementById('skullMessage').innerHTML = "Scan accepted.<br>Your fear levels are satisfactory...<br>for now.";
+                document.querySelector('.skull').textContent = "👁️";
+                document.querySelector('.skull-text').textContent = "ACKNOWLEDGED";
+                document.querySelector('.skull-text').style.color = "#0f0";
+                document.getElementById('skullOverlay').classList.add('active');
             }
         }
 
-        function showResult(skull, title, text) {
-            document.getElementById('resultSkull').textContent = skull;
-            document.getElementById('resultTitle').textContent = title;
-            document.getElementById('resultText').textContent = text;
-            document.getElementById('result').classList.add('active');
-        }
-
-        function closeResult() {
-            document.getElementById('result').classList.remove('active');
+        function closeSkull() {
+            document.getElementById('skullOverlay').classList.remove('active');
+            // Reset skull look
+            document.querySelector('.skull').textContent = "💀";
+            document.querySelector('.skull-text').textContent = "INCORRECT";
+            document.querySelector('.skull-text').style.color = "#ff003c";
         }
     </script>
 </body>
